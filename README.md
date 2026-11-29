@@ -2,10 +2,12 @@
 
 Solutions for the AI Intern pre-hiring assignment:
 
-- **Part 1** — Python data cleaning and basic NLP (`task1_nlp_cleaner.py`)
-- **Part 2** — Public API integration with logging and offline fallback
+- Part 1 — Python data cleaning and basic NLP (`task1_nlp_cleaner.py`)
+- Part 2 — Public API integration with logging and offline fallback
   (`task2_api_client.py`)
-- **Part 3** — Prompt engineering, RAG and AI safety answers (`ANSWERS.md`)
+- Part 3 — Prompt engineering, RAG and AI safety answers (`ANSWERS.md`)
+
+Repository: <https://github.com/b1swass/intern-assignment>
 
 ## Project structure
 
@@ -19,12 +21,13 @@ Solutions for the AI Intern pre-hiring assignment:
 ├── ANSWERS.md                    # written answers for Part 3
 ├── README.md
 ├── requirements.txt
-└── pyproject.toml
+├── pyproject.toml
+└── uv.lock
 ```
 
 ## Requirements
 
-- Python 3.10+ (developed with Python 3.13)
+- Python 3.13+ (matches `pyproject.toml`)
 - `requests` (only third-party dependency)
 
 ## Setup
@@ -32,7 +35,7 @@ Solutions for the AI Intern pre-hiring assignment:
 1. Clone the repository and enter the project directory:
 
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/b1swass/intern-assignment.git
    cd intern-assignment
    ```
 
@@ -116,22 +119,22 @@ explanation, chunking and overlap discussion, and prompt-injection guardrails.
 
 ## Assumptions and decisions
 
-- **Stop-word list:** The assignment specifies a small predefined list, so I used
+- Stop-word list: The assignment specifies a small predefined list, so I used
   that list rather than downloading a full corpus. This keeps the project
   dependency-free and the behaviour predictable.
-- **Stemming:** I implemented the optional +2 bonus with conservative suffix
+- Stemming: I implemented the optional +2 bonus with conservative suffix
   rules instead of adding `nltk`/`spacy`. It correctly normalises examples such
   as `days → day`, `windows → window`, and `flickering → flicker`, but it is not
   a full linguistic stemmer (e.g. `updated → updat`).
-- **Duplicate order:** Deduplication happens before invalid-ticket filtering, as
-  stated in the assignment: the *first* occurrence of a `ticket_id` is kept,
+- Duplicate order: Deduplication happens before invalid-ticket filtering, as
+  stated in the assignment: the _first_ occurrence of a `ticket_id` is kept,
   even if that occurrence is later discarded for having no query.
-- **Paths:** Data paths are resolved relative to the script using `pathlib`, so
+- Paths: Data paths are resolved relative to the script using `pathlib`, so
   the scripts work whether they are run from the project root or elsewhere.
-- **Fallback data:** The two mock posts are deliberately local and shaped like
+- Fallback data: The two mock posts are deliberately local and shaped like
   the API response, so the same `transform_posts()` function handles both live
   and fallback data.
-- **API content:** JSONPlaceholder returns placeholder/Latin text; this is
+- API content: JSONPlaceholder returns placeholder/Latin text; this is
   expected and is not an error in the transformation.
 
 ## Challenges encountered
