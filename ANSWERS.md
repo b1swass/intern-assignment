@@ -23,11 +23,10 @@
 >
 > Question: {user_question}
 
-**Temperature and top_p.** Temperature scales the randomness of the next-token
-distribution: low values make output focused and repeatable, high values make
-it more creative. `top_p` (nucleus sampling) limits sampling to the smallest set
-of tokens whose cumulative probability reaches `p`; a lower `top_p` also makes
-output more predictable.
+**Temperature and top_p.** Temperature scales next-token randomness: low values
+are focused and repeatable, high values creative. `top_p` (nucleus sampling)
+limits sampling to the smallest token set whose cumulative probability reaches
+`p`; lower `top_p` is also more predictable.
 
 For this HR bot I would use **temperature 0.0–0.2 and top_p around 0.9** (or
 `top_p=1.0` when temperature is already low). The bot must quote policy text
